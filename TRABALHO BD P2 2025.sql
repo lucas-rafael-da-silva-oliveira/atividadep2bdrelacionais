@@ -302,15 +302,15 @@ ORDER BY COUNT(op.id_ordem) DESC;
 
 -- Estatísticas mensais de produção
 SELECT 
-YEAR(data_inicio),
-MONTH(data_inicio),
-COUNT(*) AS 'Total Ordens',
-SUM(quantidade_produzida) AS 'Total Produzido',
-AVG(quantidade_produzida) AS 'Média por Ordem'
+    YEAR(data_inicio) AS 'Ano',
+    MONTH(data_inicio) AS 'Mês',
+    COUNT(*) AS 'Total Ordens',
+    SUM(quantidade_produzida) AS 'Total Produzido',
+    AVG(quantidade_produzida) AS 'Média por Ordem'
 FROM OrdensProducao
 WHERE status = 'FINALIZADA'
 GROUP BY YEAR(data_inicio), MONTH(data_inicio)
-ORDER BY Ano DESC, Mês DESC;
+ORDER BY YEAR(data_inicio) DESC, MONTH(data_inicio) DESC;
 
 -- CONSULTA COM SUBQUERY: Produtos que nunca tiveram uma ordem de produção
 SELECT 
